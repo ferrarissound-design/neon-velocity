@@ -24,7 +24,14 @@
     #bar { width: 0; height: 100%; background: linear-gradient(90deg, #ff339e, #29dbff); transition: width .2s; }
     #status { margin-top: 14px; min-height: 1.5em; font-size: 14px; color: #a9bfd8; line-height: 1.5; }
     #start { margin-top: 8px; padding: 16px 44px; font: inherit; font-size: 18px; letter-spacing: .12em; color: #eef7ff;
-      background: #29dbff33; border: 1.5px solid #29dbff; clip-path: polygon(0 0, 92% 0, 100% 30%, 100% 100%, 8% 100%, 0 70%); cursor: pointer; }
+      position: relative; background: #29dbff33; border: 1.5px solid transparent; cursor: pointer;
+      clip-path: polygon(0 0, calc(100% - 13px) 0, 100% 18px, 100% 100%, 13px 100%, 0 calc(100% - 18px)); }
+    /* clip-path cuts a normal border off at the slanted corners, so the outline is a 1.5px ring of its own. */
+    #start::before { content: ""; position: absolute; inset: -1.5px; background: #29dbff; pointer-events: none;
+      clip-path: polygon(evenodd,
+        0 0, calc(100% - 13px) 0, 100% 18px, 100% 100%, 13px 100%, 0 calc(100% - 18px), 0 0,
+        1.5px 1.5px, calc(100% - 13.8px) 1.5px, calc(100% - 1.5px) 18.5px, calc(100% - 1.5px) calc(100% - 1.5px),
+        13.8px calc(100% - 1.5px), 1.5px calc(100% - 18.5px), 1.5px 1.5px); }
     #start[hidden] { display: none; }
     #rotate { z-index: 5; display: none; font-size: 18px; line-height: 1.7; }
     #rotate svg { width: 72px; margin-bottom: 18px; }
